@@ -47,7 +47,7 @@ const schema = {
   },
   "publisher": {
     "@type": "Organization",
-    "name": "SudutKreatif",
+    "name": "WorkspaceLab",
     "logo": {
       "@type": "ImageObject",
       "url": new URL('/favicon.svg', Astro.url.origin).href
@@ -62,22 +62,22 @@ const schema = {
 // Format date helper
 const formatDate = (dateStr: string | Date) => {
 	const options: Intl.DateTimeFormatOptions = { year: 'numeric', month: 'long', day: 'numeric' };
-	return new Date(dateStr).toLocaleDateString('id-ID', options);
+	return new Date(dateStr).toLocaleDateString('en-US', options);
 };
 ---
 
-<Layout title={`${post.data.title} - SudutKreatif`} description={post.data.description} image={post.data.featured_image} type="article">
+<Layout title={`${post.data.title} - WorkspaceLab`} description={post.data.description} image={post.data.featured_image} type="article">
 	<!-- JSON-LD Article Schema -->
 	<script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />
 
 	<article class="post">
 		<header class="post-header">
 			<div class="container post-header-container">
-				<a href="/" class="back-link">← Kembali ke Home</a>
+				<a href="/" class="back-link">&larr; Back to Guides</a>
 				<div class="post-meta">
 					<span>{formatDate(post.data.date)}</span>
 					<span>•</span>
-					<span>Ditulis oleh {post.data.author}</span>
+					<span>Written by {post.data.author}</span>
 				</div>
 				<h1 class="post-title">{post.data.title}</h1>
 				<div class="post-tags">
@@ -99,42 +99,45 @@ const formatDate = (dateStr: string | Date) => {
 				<Content />
 			</div>
 
-			<!-- Box Profil Penulis (E-E-A-T AdSense Compliance) -->
+			<!-- Author Profile Box (E-E-A-T AdSense Compliance) -->
 			<div class="author-box">
 				<div class="author-avatar">
-					<span>SK</span>
+					<span>WL</span>
 				</div>
 				<div class="author-info">
-					<div class="author-badge">Dewan Redaksi Workspace</div>
-					<h3 class="author-name">Tim Redaksi SudutKreatif</h3>
+					<div class="author-badge">WORKSPACE DESIGN & ERGONOMICS LAB</div>
+					<h3 class="author-name">WorkspaceLab Editorial Team</h3>
 					<p class="author-bio">
-						Kurator desain ruang kerja minimalis, pegiat ergonomi home office, dan reviewer perlengkapan meja kerja produktif. Berdedikasi menyajikan panduan penataan setup kerja yang rapi, sehat, dan estetis.
+						Curators of minimalist desk aesthetics, ergonomic home office setups, and productivity workflows. Dedicated to researching gear and spatial strategies that support deep focus and musculoskeletal health.
 					</p>
-					<a href="/about" class="author-link">Pelajari Visi & Standar Editorial Kami &rarr;</a>
+					<a href="/about" class="author-link">Learn About Our Testing & Editorial Standards &rarr;</a>
 				</div>
 			</div>
 			
 			<div class="post-share">
-				<span class="share-title">Bagikan artikel ini:</span>
+				<span class="share-title">Share this guide:</span>
 				<div class="share-buttons">
-					<a href={`https://api.whatsapp.com/send?text=${encodeURIComponent(post.data.title)}%20${encodeURIComponent(Astro.url.href)}`} target="_blank" rel="noopener noreferrer" class="share-btn whatsapp" title="Bagikan ke WhatsApp">
-						WhatsApp
+					<a href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(post.data.title)}&url=${encodeURIComponent(Astro.url.href)}`} target="_blank" rel="noopener noreferrer" class="share-btn twitter" title="Share on X / Twitter">
+						X (Twitter)
 					</a>
-					<a href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(Astro.url.href)}`} target="_blank" rel="noopener noreferrer" class="share-btn facebook" title="Bagikan ke Facebook">
+					<a href={`https://pinterest.com/pin/create/button/?url=${encodeURIComponent(Astro.url.href)}&description=${encodeURIComponent(post.data.title)}`} target="_blank" rel="noopener noreferrer" class="share-btn pinterest" title="Pin on Pinterest">
+						Pinterest
+					</a>
+					<a href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(Astro.url.href)}`} target="_blank" rel="noopener noreferrer" class="share-btn linkedin" title="Share on LinkedIn">
+						LinkedIn
+					</a>
+					<a href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(Astro.url.href)}`} target="_blank" rel="noopener noreferrer" class="share-btn facebook" title="Share on Facebook">
 						Facebook
 					</a>
-					<a href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(post.data.title)}&url=${encodeURIComponent(Astro.url.href)}`} target="_blank" rel="noopener noreferrer" class="share-btn twitter" title="Bagikan ke Twitter / X">
-						Twitter
-					</a>
-					<a href={`https://t.me/share/url?url=${encodeURIComponent(Astro.url.href)}&text=${encodeURIComponent(post.data.title)}`} target="_blank" rel="noopener noreferrer" class="share-btn telegram" title="Bagikan ke Telegram">
-						Telegram
+					<a href={`https://api.whatsapp.com/send?text=${encodeURIComponent(post.data.title)}%20${encodeURIComponent(Astro.url.href)}`} target="_blank" rel="noopener noreferrer" class="share-btn whatsapp" title="Share on WhatsApp">
+						WhatsApp
 					</a>
 				</div>
 			</div>
 
 			{relatedPosts.length > 0 && (
 				<section class="related-section">
-					<h2 class="related-title">Rekomendasi Setup & Artikel Terkait</h2>
+					<h2 class="related-title">Recommended Setups & Related Guides</h2>
 					<div class="related-grid">
 						{relatedPosts.map((r) => (
 							<a href={`/blog/${r.slug}`} class="related-card">
@@ -146,8 +149,8 @@ const formatDate = (dateStr: string | Date) => {
 								<div class="related-body">
 									<span class="related-date">{formatDate(r.data.date)}</span>
 									<h4 class="related-heading">{r.data.title}</h4>
-									<p class="related-desc">{r.data.description.slice(0, 95)}...</p>
-									<span class="related-read-more">Baca Panduan &rarr;</span>
+									<p class="related-desc">{r.data.description ? r.data.description.slice(0, 95) + '...' : ''}</p>
+									<span class="related-read-more">Read Guide &rarr;</span>
 								</div>
 							</a>
 						))}
@@ -181,8 +184,10 @@ const formatDate = (dateStr: string | Date) => {
 	.back-link {
 		font-size: 0.9rem;
 		color: var(--accent);
-		font-weight: 500;
+		font-weight: 600;
+		text-decoration: none;
 		align-self: flex-start;
+		transition: var(--transition);
 	}
 
 	.back-link:hover {
@@ -229,7 +234,7 @@ const formatDate = (dateStr: string | Date) => {
 		width: 100%;
 		max-height: 480px;
 		object-fit: cover;
-		border-radius: 8px;
+		border-radius: 12px;
 		border: 1px solid var(--border-color);
 		box-shadow: var(--shadow-md);
 	}
@@ -243,10 +248,10 @@ const formatDate = (dateStr: string | Date) => {
 		font-family: var(--font-sans);
 		font-size: 1.15rem;
 		color: var(--text-primary);
-		line-height: 1.8;
+		line-height: 1.85;
 	}
 
-	/* Contextual Internal Links styling for High Click-Through & Readability */
+	/* High-Contrast Contextual Internal Links */
 	.post-content :global(a) {
 		color: var(--accent);
 		font-weight: 600;
@@ -262,16 +267,16 @@ const formatDate = (dateStr: string | Date) => {
 	}
 
 	.post-content :global(h2) {
-		font-size: 1.8rem;
+		font-size: 1.85rem;
 		font-weight: 700;
-		margin: 2.5rem 0 1rem 0;
+		margin: 2.75rem 0 1rem 0;
 		letter-spacing: -0.5px;
 	}
 
 	.post-content :global(h3) {
 		font-size: 1.4rem;
 		font-weight: 600;
-		margin: 2rem 0 1rem 0;
+		margin: 2.25rem 0 1rem 0;
 	}
 
 	.post-content :global(p) {
@@ -289,10 +294,12 @@ const formatDate = (dateStr: string | Date) => {
 
 	.post-content :global(blockquote) {
 		border-left: 4px solid var(--accent);
-		padding-left: 1.5rem;
+		padding: 1rem 1.5rem;
 		margin: 2rem 0;
 		font-style: italic;
 		color: var(--text-secondary);
+		background-color: var(--accent-light);
+		border-radius: 0 8px 8px 0;
 	}
 
 	.post-content :global(pre) {
@@ -309,7 +316,7 @@ const formatDate = (dateStr: string | Date) => {
 		font-size: 0.95rem;
 		background-color: var(--accent-light);
 		color: var(--accent);
-		padding: 0.15rem 0.3rem;
+		padding: 0.15rem 0.35rem;
 		border-radius: 4px;
 	}
 
@@ -340,7 +347,7 @@ const formatDate = (dateStr: string | Date) => {
 
 	.post-content :global(th),
 	.post-content :global(td) {
-		padding: 0.75rem 1rem;
+		padding: 0.85rem 1.15rem;
 		text-align: left;
 		border-bottom: 1px solid var(--border-color);
 		font-size: 0.95rem;
@@ -386,10 +393,9 @@ const formatDate = (dateStr: string | Date) => {
 		align-items: center;
 		justify-content: center;
 		font-family: var(--font-display);
-		font-size: 1.4rem;
+		font-size: 1.35rem;
 		font-weight: 800;
 		flex-shrink: 0;
-		letter-spacing: -0.5px;
 	}
 
 	.author-info {
@@ -461,7 +467,7 @@ const formatDate = (dateStr: string | Date) => {
 	}
 
 	.share-btn {
-		font-size: 0.9rem;
+		font-size: 0.88rem;
 		font-weight: 600;
 		padding: 0.5rem 1rem;
 		border-radius: 6px;
@@ -473,17 +479,20 @@ const formatDate = (dateStr: string | Date) => {
 		text-decoration: none;
 	}
 
-	.share-btn.whatsapp { background-color: #25D366; }
-	.share-btn.whatsapp:hover { background-color: #128C7E; }
+	.share-btn.twitter { background-color: #000000; }
+	.share-btn.twitter:hover { background-color: #333333; }
+
+	.share-btn.pinterest { background-color: #BD081C; }
+	.share-btn.pinterest:hover { background-color: #A30617; }
+
+	.share-btn.linkedin { background-color: #0A66C2; }
+	.share-btn.linkedin:hover { background-color: #084E96; }
 
 	.share-btn.facebook { background-color: #1877F2; }
 	.share-btn.facebook:hover { background-color: #166FE5; }
 
-	.share-btn.twitter { background-color: #1DA1F2; }
-	.share-btn.twitter:hover { background-color: #1A91DA; }
-
-	.share-btn.telegram { background-color: #0088CC; }
-	.share-btn.telegram:hover { background-color: #0077B5; }
+	.share-btn.whatsapp { background-color: #25D366; }
+	.share-btn.whatsapp:hover { background-color: #128C7E; }
 
 	/* Related Articles Section */
 	.related-section {

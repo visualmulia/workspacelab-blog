@@ -8,49 +8,45 @@ const posts = await getCollection('blog');
 // Define category taxonomies and match posts
 const categories = [
 	{
-		id: 'desain-tata-letak',
-		title: 'Desain Ruang & Tata Letak Meja',
+		id: 'room-layout',
+		title: 'Room Layout & Desk Aesthetics',
 		icon: '📐',
-		description: 'Inspirasi penataan ruang kerja minimalis, pemanfaatan ruangan sempit, dekorasi dinding modern, dan psikologi warna cat penunjang fokus.',
+		description: 'Inspiration for compact home offices, small space space-saving layouts, minimalist design philosophy, and serene biophilic styling.',
 		slugs: [
-			'desain-ruang-kerja-minimalis-di-rumah-sempit',
-			'inspirasi-setup-meja-belajar-kreatif-anak-kos',
-			'ide-warna-cat-ruang-kerja-yang-meningkatkan-fokus',
-			'dekorasi-dinding-ruang-belajar-minimalis-modern',
+			'7-small-home-office-ideas-to-maximize-productivity',
+			'how-to-build-an-aesthetic-minimalist-desk-setup-on-a-budget',
+			'how-to-style-indoor-plants-on-your-desk',
 		]
 	},
 	{
-		id: 'ergonomi-kesehatan',
-		title: 'Ergonomi & Kesehatan Kerja',
+		id: 'ergonomics',
+		title: 'Ergonomics & Posture Wellness',
 		icon: '🪑',
-		description: 'Panduan postur tubuh sehat selama WFH, pemilihan kursi ergonomis terbaik, standing desk terjangkau, serta pencahayaan anti mata lelah.',
+		description: 'Prevent chronic back and neck strain with vetted ergonomic office chairs, space-efficient standing desk converters, and glare-free monitor task lights.',
 		slugs: [
-			'panduan-memilih-kursi-ergonomis-terbaik-untuk-wfh',
-			'rekomendasi-meja-kerja-standing-desk-harga-terjangkau',
-			'rekomendasi-monitor-bar-light-terbaik-untuk-mata-lelah',
-			'cara-menciptakan-pencahayaan-ruang-kerja-yang-nyaman',
+			'best-budget-ergonomic-office-chairs-for-remote-work',
+			'best-standing-desk-converters-for-small-apartments',
+			'why-you-need-a-monitor-light-bar-for-eye-strain',
 		]
 	},
 	{
-		id: 'gear-produktivitas',
-		title: 'Gear, Periferal & Dual Monitor',
+		id: 'productivity-tech',
+		title: 'Productivity Tech & Peripherals',
 		icon: '🖥️',
-		description: 'Optimalisasi setup dual monitor untuk alur kerja multitasking, rekomendasi keyboard mekanikal terjangkau, dan mouse wireless presisi tinggi.',
+		description: 'Multi-screen workflow optimizations, custom window management techniques, and tactile mechanical keyboards engineered for typing speed and remote work focus.',
 		slugs: [
-			'panduan-setup-dual-monitor-untuk-produktivitas-maksimal',
-			'cara-memilih-keyboard-mekanikal-murah-untuk-pemula',
-			'rekomendasi-mouse-wireless-terbaik-untuk-produktivitas',
+			'dual-monitor-setup-guide-for-maximum-productivity',
+			'best-mechanical-keyboards-for-typing-and-remote-work',
 		]
 	},
 	{
-		id: 'organisasi-estetika',
-		title: 'Estetika Desk Setup & Cable Management',
+		id: 'desk-organization',
+		title: 'Desk Organization & Cable Management',
 		icon: '🔌',
-		description: 'Seni merapikan kabel meja kerja agar bebas kusut, aksesoris esensial meja minimalis, dan tips menata tanaman hias indoor penyegar suasana.',
+		description: 'Achieve the elusive zero-cable look with under-desk raceways, standing desk wire routing principles, and purposeful minimalist accessories.',
 		slugs: [
-			'cara-menata-kabel-meja-kerja-agar-rapi-estetis',
-			'aksesoris-meja-kerja-minimalis-penambah-produktivitas',
-			'cara-menata-tanaman-hias-indoor-di-meja-kerja',
+			'complete-cable-management-guide-for-standing-desks',
+			'10-minimalist-desk-accessories-that-boost-focus',
 		]
 	}
 ];
@@ -61,34 +57,34 @@ const getPostBySlug = (slug: string) => posts.find((p) => p.slug === slug);
 // Format date helper
 const formatDate = (dateStr: string | Date) => {
 	const options: Intl.DateTimeFormatOptions = { year: 'numeric', month: 'short', day: 'numeric' };
-	return new Date(dateStr).toLocaleDateString('id-ID', options);
+	return new Date(dateStr).toLocaleDateString('en-US', options);
 };
 ---
 
 <Layout 
-	title="Sitemap & Indeks Kategori Setup Kerja - SudutKreatif" 
-	description="Peta situs dan direktori kategori panduan SudutKreatif. Jelajahi seluruh panduan desain ruang kerja minimalis, ergonomi WFH, gadget produktivitas, dan cable management.">
+	title="Sitemap & Topic Directory - WorkspaceLab" 
+	description="Complete topic directory and sitemap for WorkspaceLab. Explore all curated guides on minimalist desk setups, ergonomic home office gear, and clean cable management.">
 	
 	<!-- Hero Section -->
 	<section class="sitemap-hero">
 		<div class="container hero-inner">
-			<span class="badge">DIREKTORI & PETA SITUS</span>
-			<h1>Sitemap & Indeks Kategori</h1>
+			<span class="badge">DIRECTORY & ARCHIVE</span>
+			<h1>Sitemap & Topic Directory</h1>
 			<p class="lead">
-				Jelajahi seluruh panduan penataan ruang kerja minimalis, rekomendasi gear ergonomis, tips manajemen meja, dan produktivitas yang tersusun rapi berdasarkan klaster topik.
+				Browse all curated guides on modern home office layouts, ergonomic health, productivity peripherals, and minimalist cable management, neatly organized by topic cluster.
 			</p>
 			<div class="hero-stats">
 				<div class="stat-item">
 					<span class="stat-number">{posts.length}</span>
-					<span class="stat-label">Panduan Setup</span>
+					<span class="stat-label">Guides Published</span>
 				</div>
 				<div class="stat-item">
 					<span class="stat-number">{categories.length}</span>
-					<span class="stat-label">Klaster Topik</span>
+					<span class="stat-label">Topic Clusters</span>
 				</div>
 				<div class="stat-item">
 					<span class="stat-number">100%</span>
-					<span class="stat-label">Akses Terbuka</span>
+					<span class="stat-label">Free Access</span>
 				</div>
 			</div>
 		</div>
@@ -97,61 +93,61 @@ const formatDate = (dateStr: string | Date) => {
 	<!-- Main Categories Section -->
 	<section class="sitemap-content">
 		<div class="container content-container">
-
-			<!-- Category Quick Jump Navigation -->
+			
+			<!-- Quick Jump Navigation -->
 			<div class="quick-nav">
-				<span class="quick-nav-title">Lompat ke Topik:</span>
-				<div class="quick-nav-links">
+				<span class="quick-nav-title">Quick Jump:</span>
+				<div class="quick-nav-pills">
 					{categories.map((cat) => (
-						<a href={`#${cat.id}`} class="quick-nav-pill">
+						<a href={`#${cat.id}`} class="pill">
 							<span class="pill-icon">{cat.icon}</span>
 							<span>{cat.title}</span>
 						</a>
 					))}
-					<a href="#halaman-utama" class="quick-nav-pill">
-						<span class="pill-icon">📄</span>
-						<span>Halaman Utama</span>
+					<a href="#essential-pages" class="pill pill-secondary">
+						<span>📄 Site Information</span>
 					</a>
 				</div>
 			</div>
 
-			<!-- Categories Group -->
-			<div class="categories-list">
-				{categories.map((cat) => {
-					const categoryPosts = cat.slugs
-						.map((s) => getPostBySlug(s))
-						.filter(Boolean);
+			<!-- Categories List -->
+			<div class="categories-wrapper">
+				{categories.map((category) => {
+					// Get valid matched posts
+					const categoryPosts = category.slugs
+						.map((slug) => getPostBySlug(slug))
+						.filter((p) => p !== undefined);
 
 					return (
-						<div id={cat.id} class="category-block">
+						<div class="category-block" id={category.id}>
 							<div class="category-header">
 								<div class="category-title-wrap">
-									<span class="category-icon">{cat.icon}</span>
+									<div class="category-icon-box">{category.icon}</div>
 									<div>
-										<h2 class="category-title">{cat.title}</h2>
-										<p class="category-desc">{cat.description}</p>
+										<h2>{category.title}</h2>
+										<p class="category-desc">{category.description}</p>
 									</div>
 								</div>
-								<span class="category-count">{categoryPosts.length} Panduan</span>
+								<span class="post-count-badge">{categoryPosts.length} Guides</span>
 							</div>
 
-							<div class="articles-grid">
-								{categoryPosts.map((post) => post && (
-									<article class="article-item">
-										<a href={`/blog/${post.slug}`} class="article-link">
-											<div class="article-info">
-												<div class="article-meta">
-													<span class="article-date">{formatDate(post.data.date)}</span>
-													<span class="article-author">• {post.data.author}</span>
-												</div>
-												<h3 class="article-title">{post.data.title}</h3>
-												<p class="article-snippet">
-													{post.data.description || (post.body ? post.body.slice(0, 110) + '...' : '')}
-												</p>
-												<span class="read-more">Baca Panduan &rarr;</span>
+							<div class="post-grid">
+								{categoryPosts.map((post) => (
+									<a href={`/blog/${post.slug}`} class="post-card">
+										<div class="post-card-content">
+											<div class="post-card-meta">
+												<span class="post-date">{formatDate(post.data.date)}</span>
+												{post.data.tags && post.data.tags[0] && (
+													<span class="post-tag">#{post.data.tags[0]}</span>
+												)}
 											</div>
-										</a>
-									</article>
+											<h3 class="post-card-title">{post.data.title}</h3>
+											<p class="post-card-desc">
+												{post.data.description || (post.body ? post.body.slice(0, 110) + '...' : '')}
+											</p>
+										</div>
+										<span class="read-arrow">Read Guide →</span>
+									</a>
 								))}
 							</div>
 						</div>
@@ -159,54 +155,37 @@ const formatDate = (dateStr: string | Date) => {
 				})}
 			</div>
 
-			<!-- Static & Legal Pages Directory -->
-			<div id="halaman-utama" class="category-block static-pages-block">
+			<!-- Core Informational Pages -->
+			<div class="essential-pages-block" id="essential-pages">
 				<div class="category-header">
 					<div class="category-title-wrap">
-						<span class="category-icon">📄</span>
+						<div class="category-icon-box">🏛️</div>
 						<div>
-							<h2 class="category-title">Halaman Informasi & Legalitas</h2>
-							<p class="category-desc">Struktur navigasi halaman utama, transparansi editorial, dan kebijakan privasi SudutKreatif.</p>
+							<h2>Editorial & Legal Information</h2>
+							<p class="category-desc">Learn about WorkspaceLab's mission, testing standards, editorial guidelines, and privacy practices.</p>
 						</div>
 					</div>
-					<span class="category-count">5 Halaman</span>
 				</div>
-
-				<div class="static-pages-grid">
-					<a href="/" class="static-page-card">
-						<div class="static-icon">🏠</div>
-						<div class="static-content">
-							<span class="static-title">Beranda Utama (Home)</span>
-							<p class="static-desc">Halaman depan kurasi setup kerja inspiratif dan artikel terbaru.</p>
-						</div>
+				<div class="essential-links-grid">
+					<a href="/about" class="essential-link-item">
+						<span class="item-title">About WorkspaceLab</span>
+						<span class="item-desc">Our mission, testing ethos, and editorial team.</span>
 					</a>
-					<a href="/about" class="static-page-card">
-						<div class="static-icon">💡</div>
-						<div class="static-content">
-							<span class="static-title">Tentang SudutKreatif</span>
-							<p class="static-desc">Misi redaksi dalam menghadirkan panduan workspace ergonomis dan estetis.</p>
-						</div>
+					<a href="/contact" class="essential-link-item">
+						<span class="item-title">Contact & Editorial Inquiries</span>
+						<span class="item-desc">Submit feedback, pitch workspace setups, or ask questions.</span>
 					</a>
-					<a href="/search" class="static-page-card">
-						<div class="static-icon">🔍</div>
-						<div class="static-content">
-							<span class="static-title">Pencarian Artikel</span>
-							<p class="static-desc">Cari panduan setup meja kerja, review gear, dan tips spesifik.</p>
-						</div>
+					<a href="/privacy" class="essential-link-item">
+						<span class="item-title">Privacy Policy</span>
+						<span class="item-desc">How we protect your data, analytics cookies, and visitor privacy.</span>
 					</a>
-					<a href="/privacy" class="static-page-card">
-						<div class="static-icon">🔒</div>
-						<div class="static-content">
-							<span class="static-title">Kebijakan Privasi</span>
-							<p class="static-desc">Standar perlindungan data pribadi pengunjung dan transparansi analitik.</p>
-						</div>
+					<a href="/terms" class="essential-link-item">
+						<span class="item-title">Terms of Service</span>
+						<span class="item-desc">User agreements, copyright policies, and terms of use.</span>
 					</a>
-					<a href="/terms" class="static-page-card">
-						<div class="static-icon">⚖️</div>
-						<div class="static-content">
-							<span class="static-title">Syarat & Ketentuan</span>
-							<p class="static-desc">Pedoman hak cipta konten, penggunaan informasi, dan disclaimer editorial.</p>
-						</div>
+					<a href="/disclaimer" class="essential-link-item">
+						<span class="item-title">Affiliate & Ad Disclaimer</span>
+						<span class="item-desc">FTC compliance regarding affiliate links and testing impartiality.</span>
 					</a>
 				</div>
 			</div>
@@ -218,164 +197,160 @@ const formatDate = (dateStr: string | Date) => {
 <style>
 	/* Hero Section */
 	.sitemap-hero {
-		background-color: var(--card-bg);
-		border-bottom: 1px solid var(--border-color);
-		padding: 4.5rem 0 3.5rem 0;
+		background: linear-gradient(180deg, var(--bg-card) 0%, var(--bg) 100%);
+		padding: 4rem 1.5rem 3rem;
+		border-bottom: 1px solid var(--border);
 		text-align: center;
 	}
 
 	.hero-inner {
-		max-width: 760px;
+		max-width: 800px;
 		margin: 0 auto;
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		gap: 1.25rem;
 	}
 
 	.badge {
-		font-size: 0.8rem;
+		display: inline-block;
+		font-size: 0.75rem;
 		font-weight: 700;
-		letter-spacing: 1.5px;
 		text-transform: uppercase;
-		color: var(--accent);
-		background-color: var(--accent-light);
-		padding: 0.35rem 0.9rem;
-		border-radius: 999px;
+		letter-spacing: 0.08em;
+		background-color: rgba(37, 99, 235, 0.1);
+		color: var(--primary);
+		padding: 0.35rem 0.85rem;
+		border-radius: 9999px;
+		margin-bottom: 1rem;
+		border: 1px solid rgba(37, 99, 235, 0.2);
 	}
 
-	.hero-inner h1 {
-		font-size: 2.75rem;
+	.sitemap-hero h1 {
+		font-size: 2.5rem;
 		font-weight: 800;
-		letter-spacing: -1px;
-		color: var(--text-primary);
+		color: var(--text);
 		line-height: 1.2;
-		margin: 0;
+		margin-bottom: 1rem;
+		letter-spacing: -0.02em;
 	}
 
 	.lead {
 		font-size: 1.15rem;
-		color: var(--text-secondary);
-		line-height: 1.7;
-		margin: 0;
+		color: var(--text-muted);
+		line-height: 1.6;
+		margin-bottom: 2.5rem;
 	}
 
 	.hero-stats {
-		display: flex;
-		justify-content: center;
-		gap: 3rem;
-		margin-top: 1.5rem;
-		padding-top: 1.5rem;
-		border-top: 1px solid var(--border-color);
-		width: 100%;
-		max-width: 500px;
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 1.5rem;
+		background: var(--bg);
+		padding: 1.5rem;
+		border-radius: 12px;
+		border: 1px solid var(--border);
+		box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
 	}
 
 	.stat-item {
 		display: flex;
 		flex-direction: column;
 		align-items: center;
-		gap: 0.25rem;
 	}
 
 	.stat-number {
-		font-family: var(--font-display);
-		font-size: 2rem;
+		font-size: 1.75rem;
 		font-weight: 800;
-		color: var(--accent);
-		line-height: 1;
+		color: var(--primary);
+		line-height: 1.2;
 	}
 
 	.stat-label {
-		font-size: 0.82rem;
-		color: var(--text-secondary);
+		font-size: 0.85rem;
+		color: var(--text-muted);
 		font-weight: 500;
-		text-transform: uppercase;
-		letter-spacing: 0.5px;
+		margin-top: 0.25rem;
 	}
 
-	/* Sitemap Content */
+	/* Content Section */
 	.sitemap-content {
-		padding: 3.5rem 0 5rem 0;
+		padding: 3rem 1.5rem 5rem;
 	}
 
 	.content-container {
-		max-width: 1000px;
+		max-width: 1040px;
 		margin: 0 auto;
 	}
 
-	/* Quick Navigation Pills */
+	/* Quick Nav */
 	.quick-nav {
-		background-color: var(--card-bg);
-		border: 1px solid var(--border-color);
+		background: var(--bg-card);
+		border: 1px solid var(--border);
 		border-radius: 12px;
 		padding: 1.25rem 1.5rem;
 		margin-bottom: 3.5rem;
 		display: flex;
 		flex-direction: column;
 		gap: 0.75rem;
-		box-shadow: var(--shadow-sm);
 	}
 
 	.quick-nav-title {
-		font-size: 0.82rem;
+		font-size: 0.85rem;
 		font-weight: 700;
 		text-transform: uppercase;
-		letter-spacing: 0.8px;
-		color: var(--text-secondary);
+		letter-spacing: 0.05em;
+		color: var(--text-muted);
 	}
 
-	.quick-nav-links {
+	.quick-nav-pills {
 		display: flex;
 		flex-wrap: wrap;
 		gap: 0.6rem;
 	}
 
-	.quick-nav-pill {
+	.pill {
 		display: inline-flex;
 		align-items: center;
-		gap: 0.45rem;
-		background-color: var(--accent-light);
-		color: var(--text-primary);
-		font-size: 0.88rem;
-		font-weight: 600;
+		gap: 0.4rem;
+		background: var(--bg);
+		border: 1px solid var(--border);
 		padding: 0.45rem 0.9rem;
 		border-radius: 8px;
+		font-size: 0.875rem;
+		font-weight: 600;
+		color: var(--text);
 		text-decoration: none;
-		border: 1px solid transparent;
-		transition: var(--transition);
+		transition: all 0.2s ease;
 	}
 
-	.quick-nav-pill:hover {
-		background-color: var(--card-bg);
-		border-color: var(--accent);
-		color: var(--accent);
+	.pill:hover {
+		border-color: var(--primary);
+		color: var(--primary);
+		background-color: rgba(37, 99, 235, 0.04);
 		transform: translateY(-1px);
 	}
 
-	.pill-icon {
-		font-size: 1rem;
+	.pill-secondary {
+		border-style: dashed;
+		color: var(--text-muted);
 	}
 
-	/* Category Block */
-	.categories-list {
-		display: flex;
-		flex-direction: column;
-		gap: 3.5rem;
-	}
-
+	/* Category Blocks */
 	.category-block {
-		scroll-margin-top: 5rem;
+		background: var(--bg-card);
+		border: 1px solid var(--border);
+		border-radius: 16px;
+		padding: 2.25rem;
+		margin-bottom: 3rem;
+		scroll-margin-top: 2rem;
+		box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
 	}
 
 	.category-header {
 		display: flex;
-		justify-content: space-between;
 		align-items: flex-start;
-		padding-bottom: 1.25rem;
-		border-bottom: 2px solid var(--border-color);
-		margin-bottom: 1.5rem;
-		gap: 1rem;
+		justify-content: space-between;
+		border-bottom: 1px solid var(--border);
+		padding-bottom: 1.5rem;
+		margin-bottom: 1.75rem;
+		gap: 1.5rem;
 	}
 
 	.category-title-wrap {
@@ -384,204 +359,179 @@ const formatDate = (dateStr: string | Date) => {
 		gap: 1rem;
 	}
 
-	.category-icon {
+	.category-icon-box {
 		font-size: 2rem;
-		line-height: 1;
-		padding: 0.4rem;
-		background-color: var(--card-bg);
-		border-radius: 10px;
-		border: 1px solid var(--border-color);
-		box-shadow: var(--shadow-sm);
+		background: var(--bg);
+		border: 1px solid var(--border);
+		width: 52px;
+		height: 52px;
+		border-radius: 12px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
 		flex-shrink: 0;
 	}
 
-	.category-title {
+	.category-header h2 {
 		font-size: 1.5rem;
 		font-weight: 700;
-		color: var(--text-primary);
-		margin: 0 0 0.35rem 0;
-		letter-spacing: -0.5px;
+		color: var(--text);
+		margin: 0 0 0.4rem;
 	}
 
 	.category-desc {
 		font-size: 0.95rem;
-		color: var(--text-secondary);
+		color: var(--text-muted);
 		line-height: 1.5;
 		margin: 0;
 	}
 
-	.category-count {
-		font-size: 0.82rem;
-		font-weight: 700;
-		color: var(--accent);
-		background-color: var(--accent-light);
-		padding: 0.35rem 0.8rem;
-		border-radius: 999px;
-		white-space: nowrap;
-		flex-shrink: 0;
-	}
-
-	/* Articles Grid */
-	.articles-grid {
-		display: grid;
-		grid-template-columns: repeat(2, 1fr);
-		gap: 1.25rem;
-	}
-
-	.article-item {
-		background-color: var(--card-bg);
-		border: 1px solid var(--border-color);
-		border-radius: 10px;
-		overflow: hidden;
-		box-shadow: var(--shadow-sm);
-		transition: var(--transition);
-	}
-
-	.article-item:hover {
-		transform: translateY(-3px);
-		box-shadow: var(--shadow-md);
-		border-color: var(--accent);
-	}
-
-	.article-link {
-		display: flex;
-		flex-direction: column;
-		height: 100%;
-		padding: 1.35rem;
-		text-decoration: none;
-		color: inherit;
-	}
-
-	.article-info {
-		display: flex;
-		flex-direction: column;
-		height: 100%;
-	}
-
-	.article-meta {
+	.post-count-badge {
+		background: rgba(37, 99, 235, 0.08);
+		color: var(--primary);
+		border: 1px solid rgba(37, 99, 235, 0.2);
 		font-size: 0.8rem;
-		color: var(--text-secondary);
-		margin-bottom: 0.6rem;
-		font-weight: 500;
-	}
-
-	.article-title {
-		font-size: 1.12rem;
 		font-weight: 700;
-		line-height: 1.4;
-		color: var(--text-primary);
-		margin: 0 0 0.6rem 0;
-		transition: color 0.15s ease;
+		padding: 0.35rem 0.8rem;
+		border-radius: 9999px;
+		white-space: nowrap;
 	}
 
-	.article-item:hover .article-title {
-		color: var(--accent);
-	}
-
-	.article-snippet {
-		font-size: 0.9rem;
-		color: var(--text-secondary);
-		line-height: 1.6;
-		margin: 0 0 1.2rem 0;
-		display: -webkit-box;
-		-webkit-line-clamp: 2;
-		-webkit-box-orient: vertical;
-		overflow: hidden;
-	}
-
-	.read-more {
-		margin-top: auto;
-		font-size: 0.85rem;
-		font-weight: 600;
-		color: var(--accent);
-		transition: var(--transition);
-	}
-
-	.article-item:hover .read-more {
-		color: #C07A50;
-	}
-
-	/* Static & Legal Pages */
-	.static-pages-block {
-		margin-top: 4.5rem;
-		padding-top: 2rem;
-	}
-
-	.static-pages-grid {
+	/* Post Grid */
+	.post-grid {
 		display: grid;
-		grid-template-columns: repeat(2, 1fr);
+		grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
 		gap: 1.25rem;
 	}
 
-	.static-page-card {
-		display: flex;
-		align-items: flex-start;
-		gap: 1rem;
-		background-color: var(--card-bg);
-		border: 1px solid var(--border-color);
-		border-radius: 10px;
-		padding: 1.25rem;
+	.post-card {
+		background: var(--bg);
+		border: 1px solid var(--border);
+		border-radius: 12px;
+		padding: 1.5rem;
 		text-decoration: none;
-		color: inherit;
-		box-shadow: var(--shadow-sm);
-		transition: var(--transition);
-	}
-
-	.static-page-card:hover {
-		border-color: var(--accent);
-		transform: translateY(-2px);
-		box-shadow: var(--shadow-md);
-	}
-
-	.static-icon {
-		font-size: 1.5rem;
-		line-height: 1;
-		flex-shrink: 0;
-		padding: 0.4rem;
-		background-color: var(--accent-light);
-		border-radius: 8px;
-	}
-
-	.static-content {
 		display: flex;
 		flex-direction: column;
-		gap: 0.3rem;
+		justify-content: space-between;
+		transition: all 0.25s ease;
 	}
 
-	.static-title {
-		font-size: 1rem;
+	.post-card:hover {
+		border-color: var(--primary);
+		transform: translateY(-2px);
+		box-shadow: 0 8px 18px rgba(0, 0, 0, 0.05);
+	}
+
+	.post-card-meta {
+		display: flex;
+		align-items: center;
+		gap: 0.6rem;
+		margin-bottom: 0.75rem;
+	}
+
+	.post-date {
+		font-size: 0.8rem;
+		color: var(--text-muted);
+	}
+
+	.post-tag {
+		font-size: 0.75rem;
+		font-weight: 600;
+		color: var(--primary);
+		background: rgba(37, 99, 235, 0.08);
+		padding: 0.15rem 0.45rem;
+		border-radius: 4px;
+	}
+
+	.post-card-title {
+		font-size: 1.05rem;
 		font-weight: 700;
-		color: var(--text-primary);
+		color: var(--text);
+		line-height: 1.4;
+		margin: 0 0 0.5rem;
 	}
 
-	.static-page-card:hover .static-title {
-		color: var(--accent);
-	}
-
-	.static-desc {
-		font-size: 0.85rem;
-		color: var(--text-secondary);
+	.post-card-desc {
+		font-size: 0.875rem;
+		color: var(--text-muted);
 		line-height: 1.5;
-		margin: 0;
+		margin: 0 0 1.25rem;
 	}
 
+	.read-arrow {
+		font-size: 0.85rem;
+		font-weight: 700;
+		color: var(--primary);
+		display: inline-flex;
+		align-items: center;
+		gap: 0.25rem;
+		transition: transform 0.2s ease;
+	}
+
+	.post-card:hover .read-arrow {
+		transform: translateX(4px);
+	}
+
+	/* Essential Legal & Mission Pages */
+	.essential-pages-block {
+		background: var(--bg-card);
+		border: 1px solid var(--border);
+		border-radius: 16px;
+		padding: 2.25rem;
+		scroll-margin-top: 2rem;
+	}
+
+	.essential-links-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+		gap: 1rem;
+	}
+
+	.essential-link-item {
+		display: flex;
+		flex-direction: column;
+		background: var(--bg);
+		border: 1px solid var(--border);
+		padding: 1.25rem;
+		border-radius: 10px;
+		text-decoration: none;
+		transition: all 0.2s ease;
+	}
+
+	.essential-link-item:hover {
+		border-color: var(--primary);
+		background-color: rgba(37, 99, 235, 0.02);
+		transform: translateY(-2px);
+	}
+
+	.item-title {
+		font-size: 0.95rem;
+		font-weight: 700;
+		color: var(--text);
+		margin-bottom: 0.35rem;
+	}
+
+	.item-desc {
+		font-size: 0.825rem;
+		color: var(--text-muted);
+		line-height: 1.4;
+	}
+
+	/* Responsive */
 	@media (max-width: 768px) {
-		.hero-inner h1 {
-			font-size: 2.1rem;
-		}
-		.hero-stats {
-			gap: 1.5rem;
-		}
-		.articles-grid,
-		.static-pages-grid {
-			grid-template-columns: 1fr;
+		.sitemap-hero h1 {
+			font-size: 2rem;
 		}
 		.category-header {
 			flex-direction: column;
-			align-items: flex-start;
+			gap: 1rem;
 		}
-		.category-count {
+		.post-count-badge {
 			align-self: flex-start;
+		}
+		.hero-stats {
+			grid-template-columns: 1fr;
+			gap: 1rem;
 		}
 	}
 </style>

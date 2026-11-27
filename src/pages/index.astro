@@ -12,18 +12,18 @@ const sortedPosts = posts.sort((a, b) => {
 
 // Format date helper
 const formatDate = (dateStr: string | Date) => {
-	const options: Intl.DateTimeFormatOptions = { year: 'numeric', month: 'long', day: 'numeric' };
-	return new Date(dateStr).toLocaleDateString('id-ID', options);
+	const options: Intl.DateTimeFormatOptions = { year: 'numeric', month: 'short', day: 'numeric' };
+	return new Date(dateStr).toLocaleDateString('en-US', options);
 };
 ---
 
-<Layout title="SudutKreatif - Inspirasi Workspace & Home Office Setup">
+<Layout title="WorkspaceLab - Minimalist Desk Setups & Home Office Ergonomics">
 	<!-- Hero Section -->
 	<section class="hero">
 		<div class="container hero-container">
-			<span class="hero-tag">Workspace & Productivity</span>
-			<h1 class="hero-title">Bangun Sudut Kerja Impian Anda.</h1>
-			<p class="hero-subtitle">Temukan panduan penataan meja kerja minimalis, rekomendasi gadget produktivitas, dan review desk setup yang menenangkan serta fungsional.</p>
+			<span class="hero-tag">Workspace Design & Ergonomics</span>
+			<h1 class="hero-title">Build Your Ideal Workspace.</h1>
+			<p class="hero-subtitle">In-depth guides on minimalist desk setups, ergonomic home office gear, and clean cable management designed for deep work and everyday creativity.</p>
 		</div>
 	</section>
 
@@ -32,14 +32,19 @@ const formatDate = (dateStr: string | Date) => {
 		<div class="container">
 			{sortedPosts.length === 0 ? (
 				<div class="no-posts">
-					<h3>Belum ada artikel yang diterbitkan.</h3>
-					<p>Artikel otomatis harian Anda akan muncul di sini segera setelah diterbitkan oleh robot.</p>
+					<h3>No articles published yet.</h3>
+					<p>Check back soon as our editorial team curates fresh workspace guides.</p>
 				</div>
 			) : (
 				<div class="grid">
 					{sortedPosts.map((post) => (
 						<article class="card">
 							<a href={`/blog/${post.slug}`} class="card-link">
+								{post.data.featured_image && (
+									<div class="card-image-box">
+										<img src={post.data.featured_image} alt={post.data.title} loading="lazy" />
+									</div>
+								)}
 								<div class="card-body">
 									<div class="card-meta">
 										<span class="card-date">{formatDate(post.data.date)}</span>
@@ -48,7 +53,7 @@ const formatDate = (dateStr: string | Date) => {
 									</div>
 									<h2 class="card-title">{post.data.title}</h2>
 									<p class="card-desc">
-										{post.data.description || post.body.slice(0, 140) + '...'}
+										{post.data.description || (post.body ? post.body.slice(0, 140) + '...' : '')}
 									</p>
 									<div class="card-tags">
 										{post.data.tags.map((tag) => (
@@ -68,9 +73,9 @@ const formatDate = (dateStr: string | Date) => {
 	<section class="about-section" id="about">
 		<div class="container about-container">
 			<div class="about-card">
-				<h2>Tentang SudutKreatif</h2>
-				<p>Kami percaya bahwa ruang kerja yang rapi, indah, dan fungsional adalah kunci kreativitas dan produktivitas maksimal. SudutKreatif menyajikan inspirasi, tips, dan kurasi setup meja kerja minimalis modern bagi desainer, programmer, penulis, dan profesional kreatif lainnya.</p>
-				<a href="/about" class="about-more-link">Pelajari Visi, Misi & Standar Editorial Kami &rarr;</a>
+				<h2>About WorkspaceLab</h2>
+				<p>We believe an intentional, clutter-free, and ergonomically sound workspace is the foundation of creative flow and sustained focus. WorkspaceLab curates practical layout strategies, tested desk peripherals, and organization routines for remote professionals, developers, and creators worldwide.</p>
+				<a href="/about" class="about-more-link">Explore Our Editorial Standards & Mission &rarr;</a>
 			</div>
 		</div>
 	</section>
@@ -80,16 +85,16 @@ const formatDate = (dateStr: string | Date) => {
 	  {
 		"@context": "https://schema.org",
 		"@type": "WebSite",
-		"name": "SudutKreatif",
-		"url": "https://www.sudutkreatif.web.id",
-		"description": "Inspirasi ruang kerja minimalis modern dan panduan home office setup untuk menunjang produktivitas Anda.",
+		"name": "WorkspaceLab",
+		"url": "https://workspacelab.vercel.app",
+		"description": "Curated minimalist desk setups, ergonomic home office gear, and clean productivity aesthetics for creators & remote professionals.",
 		"publisher": {
 		  "@type": "Organization",
-		  "name": "SudutKreatif",
-		  "url": "https://www.sudutkreatif.web.id",
+		  "name": "WorkspaceLab",
+		  "url": "https://workspacelab.vercel.app",
 		  "logo": {
 			"@type": "ImageObject",
-			"url": "https://www.sudutkreatif.web.id/favicon.svg"
+			"url": "https://workspacelab.vercel.app/favicon.svg"
 		  }
 		}
 	  }
@@ -99,12 +104,14 @@ const formatDate = (dateStr: string | Date) => {
 <style>
 	/* Hero Section */
 	.hero {
-		padding: 7rem 0 5rem 0;
+		background-color: var(--card-bg);
+		border-bottom: 1px solid var(--border-color);
+		padding: 5rem 0 4rem 0;
 		text-align: center;
 	}
 
 	.hero-container {
-		max-width: 800px;
+		max-width: 780px;
 		display: flex;
 		flex-direction: column;
 		align-items: center;
@@ -112,48 +119,50 @@ const formatDate = (dateStr: string | Date) => {
 	}
 
 	.hero-tag {
-		font-family: var(--font-sans);
-		font-size: 0.85rem;
-		font-weight: 600;
-		text-transform: uppercase;
+		font-size: 0.82rem;
+		font-weight: 700;
 		letter-spacing: 1.5px;
+		text-transform: uppercase;
 		color: var(--accent);
 		background-color: var(--accent-light);
-		padding: 0.3rem 0.8rem;
-		border-radius: 20px;
+		padding: 0.35rem 0.9rem;
+		border-radius: 9999px;
 	}
 
 	.hero-title {
-		font-size: 3.5rem;
-		font-weight: 800;
-		letter-spacing: -1.5px;
+		font-size: 3.25rem;
 		line-height: 1.15;
+		letter-spacing: -1.5px;
+		font-weight: 800;
+		color: var(--text-primary);
+		margin: 0;
 	}
 
 	.hero-subtitle {
 		font-size: 1.2rem;
 		color: var(--text-secondary);
-		max-width: 650px;
 		line-height: 1.6;
+		margin: 0;
 	}
 
 	/* Articles Grid */
 	.articles-section {
-		padding: 3rem 0;
+		padding: 4.5rem 0;
 	}
 
 	.grid {
 		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-		gap: 2.5rem;
+		grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+		gap: 2rem;
 	}
 
 	.card {
 		background-color: var(--card-bg);
 		border: 1px solid var(--border-color);
-		border-radius: 8px;
+		border-radius: 12px;
 		overflow: hidden;
 		transition: var(--transition);
+		box-shadow: var(--shadow-sm);
 		display: flex;
 		flex-direction: column;
 	}
@@ -161,35 +170,58 @@ const formatDate = (dateStr: string | Date) => {
 	.card:hover {
 		transform: translateY(-4px);
 		box-shadow: var(--shadow-md);
-		border-color: #D5CFCE;
+		border-color: var(--accent);
+	}
+
+	.card-link {
+		text-decoration: none;
+		color: inherit;
+		display: flex;
+		flex-direction: column;
+		height: 100%;
+	}
+
+	.card-image-box {
+		width: 100%;
+		height: 190px;
+		overflow: hidden;
+		background-color: var(--accent-light);
+	}
+
+	.card-image-box img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		transition: transform 0.3s ease;
+	}
+
+	.card:hover .card-image-box img {
+		transform: scale(1.04);
 	}
 
 	.card-body {
-		padding: 2.25rem;
+		padding: 1.5rem;
 		display: flex;
 		flex-direction: column;
-		gap: 1rem;
-		height: 100%;
+		flex-grow: 1;
 	}
 
 	.card-meta {
 		display: flex;
-		align-items: center;
 		gap: 0.5rem;
-		font-size: 0.8rem;
+		font-size: 0.82rem;
 		color: var(--text-secondary);
 		font-weight: 500;
-	}
-
-	.card-dot {
-		font-size: 0.6rem;
+		margin-bottom: 0.65rem;
 	}
 
 	.card-title {
-		font-size: 1.4rem;
+		font-size: 1.25rem;
 		font-weight: 700;
-		line-height: 1.3;
-		transition: var(--transition);
+		line-height: 1.35;
+		margin-bottom: 0.75rem;
+		color: var(--text-primary);
+		transition: color 0.15s ease;
 	}
 
 	.card:hover .card-title {
@@ -197,9 +229,10 @@ const formatDate = (dateStr: string | Date) => {
 	}
 
 	.card-desc {
+		font-size: 0.92rem;
 		color: var(--text-secondary);
-		font-size: 0.95rem;
-		line-height: 1.5;
+		line-height: 1.6;
+		margin-bottom: 1.25rem;
 		display: -webkit-box;
 		-webkit-line-clamp: 3;
 		-webkit-box-orient: vertical;
@@ -207,54 +240,47 @@ const formatDate = (dateStr: string | Date) => {
 	}
 
 	.card-tags {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.5rem;
 		margin-top: auto;
-		padding-top: 0.5rem;
+		display: flex;
+		gap: 0.5rem;
+		flex-wrap: wrap;
 	}
 
 	.tag {
-		font-size: 0.8rem;
-		font-weight: 500;
+		font-size: 0.78rem;
+		font-weight: 600;
 		color: var(--accent);
 		background-color: var(--accent-light);
-		padding: 0.15rem 0.5rem;
+		padding: 0.2rem 0.55rem;
 		border-radius: 4px;
 	}
 
 	.no-posts {
 		text-align: center;
-		padding: 6rem 0;
+		padding: 4rem 1rem;
+		background-color: var(--card-bg);
 		border: 1px dashed var(--border-color);
-		background-color: #FFFFFF;
-		border-radius: 8px;
-		color: var(--text-secondary);
-		display: flex;
-		flex-direction: column;
-		gap: 0.5rem;
+		border-radius: 12px;
 	}
 
 	/* About Section */
 	.about-section {
-		padding: 5rem 0;
+		padding: 2rem 0 4rem 0;
 	}
 
 	.about-card {
-		background-color: #FFFFFF;
+		background-color: var(--card-bg);
 		border: 1px solid var(--border-color);
-		border-radius: 8px;
-		padding: 3.5rem;
-		text-align: center;
-		max-width: 800px;
-		margin: 0 auto;
+		border-radius: 16px;
+		padding: 2.75rem;
 		display: flex;
 		flex-direction: column;
-		gap: 1.25rem;
+		gap: 1rem;
+		box-shadow: var(--shadow-sm);
 	}
 
 	.about-card h2 {
-		font-size: 2rem;
+		font-size: 1.75rem;
 		letter-spacing: -0.5px;
 	}
 
@@ -265,26 +291,25 @@ const formatDate = (dateStr: string | Date) => {
 	}
 
 	.about-more-link {
-		font-size: 1rem;
-		font-weight: 600;
 		color: var(--accent);
-		display: inline-flex;
-		align-items: center;
-		margin-top: 0.5rem;
+		font-weight: 600;
+		font-size: 0.95rem;
+		text-decoration: none;
+		align-self: flex-start;
 		transition: var(--transition);
 	}
 
 	.about-more-link:hover {
-		color: var(--accent-hover);
-		transform: translateX(4px);
+		color: #C07A50;
+		text-decoration: underline;
 	}
 
 	@media (max-width: 768px) {
 		.hero-title {
-			font-size: 2.5rem;
+			font-size: 2.35rem;
 		}
 		.about-card {
-			padding: 2rem;
+			padding: 1.75rem;
 		}
 	}
 </style>

@@ -2,67 +2,128 @@
 import Layout from '../layouts/Layout.astro';
 ---
 
-<Layout title="Kontak Kami - SudutKreatif" description="Halaman Kontak Hubungi SudutKreatif.web.id">
-	<section class="static-page">
-		<div class="container static-container">
-			<h1>Kontak Kami</h1>
-			<p class="last-updated">Terakhir diperbarui: 14 Juli 2026</p>
-			
-			<p>Apakah Anda memiliki pertanyaan, saran, atau ingin berkolaborasi dengan SudutKreatif? Kami akan sangat senang mendengar dari Anda!</p>
-			<p>Anda dapat menghubungi tim redaksi kami melalui alamat email berikut:</p>
-			
+<Layout 
+	title="Contact Us - WorkspaceLab" 
+	description="Get in touch with the WorkspaceLab editorial team for desk setup features, gear inquiries, or partnerships.">
+	
+	<section class="legal-hero">
+		<div class="container hero-inner">
+			<span class="badge">GET IN TOUCH</span>
+			<h1>Contact WorkspaceLab</h1>
+			<p class="lead">Have a question, feedback, or want your workspace featured? We would love to hear from you.</p>
+		</div>
+	</section>
+
+	<section class="legal-content">
+		<div class="container content-container">
 			<div class="contact-box">
-				<strong>Email Resmi:</strong>
-				<a href="mailto:admin@sudutkreatif.web.id">admin@sudutkreatif.web.id</a>
+				<h2>Send Us a Message</h2>
+				<p>For general inquiries, editorial feedback, or collaboration proposals, please reach out directly via email:</p>
+				
+				<div class="email-badge">
+					<span>editorial@workspacelab.com</span>
+				</div>
+
+				<div class="faq-brief">
+					<h3>Desk Setup Submissions</h3>
+					<p>If you would like your home office or desk setup considered for our upcoming inspiration rounds, please send 3-5 high-resolution landscape photos along with a brief gear breakdown to our email above with the subject line <em>[Desk Feature] Your Name</em>.</p>
+				</div>
 			</div>
-			
-			<p>Kami biasanya membalas semua email masuk dalam waktu 24-48 jam kerja.</p>
 		</div>
 	</section>
 </Layout>
 
 <style>
-	.static-page {
-		padding: 6rem 0;
+	.legal-hero {
+		background-color: var(--card-bg);
+		border-bottom: 1px solid var(--border-color);
+		padding: 4.5rem 0 3.5rem 0;
+		text-align: center;
 	}
-	.static-container {
-		max-width: 800px;
-		font-family: var(--font-sans);
-		font-size: 1.1rem;
-		line-height: 1.8;
-		color: var(--text-primary);
-	}
-	h1 {
-		font-size: 2.75rem;
-		margin-bottom: 0.5rem;
-		font-weight: 800;
-		letter-spacing: -1px;
-	}
-	.last-updated {
-		font-size: 0.9rem;
-		color: var(--text-secondary);
-		margin-bottom: 3rem;
-	}
-	p {
-		margin-bottom: 1.5rem;
-	}
-	.contact-box {
-		background-color: var(--accent-light);
-		border-left: 4px solid var(--accent);
-		padding: 1.5rem 2rem;
-		margin: 2rem 0;
-		border-radius: 0 8px 8px 0;
+	.hero-inner {
+		max-width: 760px;
+		margin: 0 auto;
 		display: flex;
 		flex-direction: column;
-		gap: 0.5rem;
+		align-items: center;
+		gap: 1.25rem;
 	}
-	.contact-box a {
+	.badge {
+		font-size: 0.8rem;
+		font-weight: 700;
+		letter-spacing: 1.5px;
+		text-transform: uppercase;
 		color: var(--accent);
-		font-weight: 600;
-		font-size: 1.2rem;
+		background-color: var(--accent-light);
+		padding: 0.35rem 0.9rem;
+		border-radius: 9999px;
 	}
-	.contact-box a:hover {
+	.hero-inner h1 {
+		font-size: 2.75rem;
+		font-weight: 800;
+		letter-spacing: -1px;
 		color: var(--text-primary);
-		text-decoration: underline;
+		margin: 0;
+	}
+	.lead {
+		font-size: 1.05rem;
+		color: var(--text-secondary);
+		margin: 0;
+	}
+	.legal-content {
+		padding: 4rem 0 5rem 0;
+	}
+	.content-container {
+		max-width: 720px;
+		margin: 0 auto;
+	}
+	.contact-box {
+		background-color: var(--card-bg);
+		border: 1px solid var(--border-color);
+		border-radius: 16px;
+		padding: 3rem;
+		box-shadow: var(--shadow-sm);
+		text-align: center;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 1.25rem;
+	}
+	.contact-box h2 {
+		font-size: 1.75rem;
+		color: var(--text-primary);
+		margin: 0;
+	}
+	.contact-box p {
+		font-size: 1.05rem;
+		color: var(--text-secondary);
+		line-height: 1.7;
+		margin: 0;
+	}
+	.email-badge {
+		display: inline-block;
+		background-color: var(--accent-light);
+		color: var(--accent);
+		font-size: 1.2rem;
+		font-weight: 700;
+		padding: 0.75rem 1.75rem;
+		border-radius: 9999px;
+		border: 1px solid var(--accent);
+		margin: 1rem 0;
+	}
+	.faq-brief {
+		border-top: 1px solid var(--border-color);
+		padding-top: 1.75rem;
+		margin-top: 1rem;
+		text-align: left;
+		width: 100%;
+	}
+	.faq-brief h3 {
+		font-size: 1.2rem;
+		color: var(--text-primary);
+		margin-bottom: 0.5rem;
+	}
+	.faq-brief p {
+		font-size: 0.95rem;
 	}
 </style>

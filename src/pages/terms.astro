@@ -2,67 +2,103 @@
 import Layout from '../layouts/Layout.astro';
 ---
 
-<Layout title="Syarat dan Ketentuan - SudutKreatif" description="Halaman Syarat dan Ketentuan SudutKreatif.web.id">
-	<section class="static-page">
-		<div class="container static-container">
-			<h1>Syarat dan Ketentuan (Terms of Service)</h1>
-			<p class="last-updated">Terakhir diperbarui: 14 Juli 2026</p>
-			
-			<p>Selamat datang di SudutKreatif!</p>
-			<p>Syarat dan ketentuan ini menguraikan aturan dan peraturan untuk penggunaan Situs Web SudutKreatif, yang beralamat di sudutkreatif.web.id.</p>
-			<p>Dengan mengakses situs web ini, kami menganggap Anda menerima syarat dan ketentuan ini. Jangan terus menggunakan SudutKreatif jika Anda tidak setuju untuk menerima semua syarat dan ketentuan yang dinyatakan di halaman ini.</p>
-			
-			<h2>Lisensi Konten</h2>
-			<p>Kecuali dinyatakan lain, SudutKreatif dan/atau pemberi lisensinya memiliki hak kekayaan intelektual untuk semua materi di SudutKreatif. Semua hak kekayaan intelektual dilindungi undang-undang. Anda dapat mengakses ini dari SudutKreatif untuk penggunaan pribadi Anda sendiri yang tunduk pada batasan yang ditetapkan dalam syarat dan ketentuan ini.</p>
-			<p>Anda tidak diperbolehkan untuk:</p>
-			<ul>
-				<li>Mempublikasikan ulang materi dari SudutKreatif</li>
-				<li>Menjual, menyewakan, atau menyublisensikan materi dari SudutKreatif</li>
-				<li>Mereproduksi, menggandakan, atau menyalin materi dari SudutKreatif</li>
-				<li>Mendistribusikan ulang konten dari SudutKreatif</li>
-			</ul>
-			
-			<h2>Batasan Tanggung Jawab</h2>
-			<p>Kami tidak menjamin bahwa informasi di situs web ini benar, kami tidak menjamin kelengkapan atau keakuratannya; kami juga tidak berjanji untuk memastikan bahwa situs web tetap tersedia atau materi di situs web selalu diperbarui.</p>
+<Layout 
+	title="Terms of Service - WorkspaceLab" 
+	description="Terms of service and user agreements for navigating and using the guides on WorkspaceLab.">
+	
+	<section class="legal-hero">
+		<div class="container hero-inner">
+			<span class="badge">LEGAL AGREEMENT</span>
+			<h1>Terms of Service</h1>
+			<p class="lead">Last Updated: November 28, 2026</p>
+		</div>
+	</section>
+
+	<section class="legal-content">
+		<div class="container content-container">
+			<div class="legal-body">
+				<h2>1. Acceptance of Terms</h2>
+				<p>By accessing and browsing <strong>WorkspaceLab</strong>, you agree to comply with and be bound by these Terms of Service. If you do not agree with any part of these terms, please discontinue using this website.</p>
+
+				<h2>2. Intellectual Property Rights</h2>
+				<p>All content, editorial writing, custom photography, graphics, and layout designs published on WorkspaceLab are the intellectual property of WorkspaceLab and protected under applicable copyright and international property laws.</p>
+
+				<h2>3. Use of Information</h2>
+				<p>The guides, desk setup tips, and gear suggestions provided are for informational, educational, and creative purposes only. Users implement structural modifications or furniture assemblies at their own discretion and responsibility.</p>
+
+				<h2>4. Changes to Terms</h2>
+				<p>We reserve the right to revise or update these Terms of Service at any time without prior notice. Continued use of the website following changes constitutes acceptance of the new terms.</p>
+			</div>
 		</div>
 	</section>
 </Layout>
 
 <style>
-	.static-page {
-		padding: 6rem 0;
+	.legal-hero {
+		background-color: var(--card-bg);
+		border-bottom: 1px solid var(--border-color);
+		padding: 4.5rem 0 3.5rem 0;
+		text-align: center;
 	}
-	.static-container {
-		max-width: 800px;
-		font-family: var(--font-sans);
-		font-size: 1.1rem;
-		line-height: 1.8;
-		color: var(--text-primary);
+	.hero-inner {
+		max-width: 760px;
+		margin: 0 auto;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 1.25rem;
 	}
-	h1 {
+	.badge {
+		font-size: 0.8rem;
+		font-weight: 700;
+		letter-spacing: 1.5px;
+		text-transform: uppercase;
+		color: var(--accent);
+		background-color: var(--accent-light);
+		padding: 0.35rem 0.9rem;
+		border-radius: 9999px;
+	}
+	.hero-inner h1 {
 		font-size: 2.75rem;
-		margin-bottom: 0.5rem;
 		font-weight: 800;
 		letter-spacing: -1px;
+		color: var(--text-primary);
+		margin: 0;
 	}
-	.last-updated {
-		font-size: 0.9rem;
+	.lead {
+		font-size: 1rem;
 		color: var(--text-secondary);
-		margin-bottom: 3rem;
+		margin: 0;
 	}
-	h2 {
-		font-size: 1.6rem;
-		margin: 2.5rem 0 1rem 0;
+	.legal-content {
+		padding: 4rem 0 5rem 0;
+	}
+	.content-container {
+		max-width: 800px;
+		margin: 0 auto;
+	}
+	.legal-body {
+		background-color: var(--card-bg);
+		border: 1px solid var(--border-color);
+		border-radius: 16px;
+		padding: 3rem;
+		box-shadow: var(--shadow-sm);
+		line-height: 1.8;
+		font-size: 1.05rem;
+		color: var(--text-secondary);
+	}
+	.legal-body h2 {
+		font-size: 1.45rem;
 		font-weight: 700;
+		color: var(--text-primary);
+		margin: 2.25rem 0 1rem 0;
 	}
-	p {
-		margin-bottom: 1.5rem;
+	.legal-body h2:first-child {
+		margin-top: 0;
 	}
-	ul {
-		margin-bottom: 1.5rem;
-		padding-left: 2rem;
-	}
-	li {
-		margin-bottom: 0.5rem;
+	@media (max-width: 768px) {
+		.legal-body {
+			padding: 1.75rem;
+		}
 	}
 </style>
